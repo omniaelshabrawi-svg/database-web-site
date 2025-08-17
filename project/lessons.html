@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Lessons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- الشريط العلوي -->
+<div class="navbar">
+  <div class="logo">
+    <img src="dm-top-database-challenges.webp" alt="Logo">
+    <span class="logo_text">Database</span>
+  </div>
+  <ul class="navbar-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="db.html">What is DB?</a></li>
+    <li><a href="class.html">SQL Basics</a></li>
+    <li><a href="lessons.html" class="active">SQL Lessons</a></li>
+    <li><a href="search.html">add & search DB</a></li>
+  </ul>
+</div>
+<div class="lessons-container">
+  <!-- Beginner -->
+  <div class="level">
+    <h2>📘 Beginner Level</h2>
+    <p>في هذا المستوى هنتعلم أوامر SQL الأساسية مثل SELECT و WHERE.</p>
+    <pre>SELECT * FROM customers;</pre>
+    <div class="example">يعرض كل البيانات من جدول العملاء.</div>
+    <pre>SELECT name, age FROM customers WHERE age > 30;</pre>
+    <div class="example">يعرض أسماء وأعمار العملاء اللي عمرهم أكبر من 30.</div>
+  </div>
+  <!-- Intermediate -->
+  <div class="level">
+    <h2>📗 Intermediate Level</h2>
+    <p>هنتعلم عمليات الجمع، العد، وتجميع البيانات.</p>
+    <pre>SELECT COUNT(*) FROM orders;</pre>
+    <div class="example">يحسب عدد الطلبات في جدول الطلبات.</div>
+    <pre>SELECT city, COUNT(*) FROM customers GROUP BY city;</pre>
+    <div class="example">يحسب عدد العملاء في كل مدينة.</div>
+  </div>
+  <!-- Advanced -->
+  <div class="level">
+    <h2>📕 Advanced Level</h2>
+    <p>في المستوى المتقدم هنتعلم أوامر JOIN و Subqueries.</p>
+    <pre>SELECT customers.name, orders.amount
+FROM customers
+JOIN orders ON customers.id = orders.customer_id;</pre>
+    <div class="example">يجلب أسماء العملاء وقيمة طلباتهم.</div>
+    <pre>SELECT name FROM customers
+WHERE id IN (SELECT customer_id FROM orders WHERE amount > 500);</pre>
+    <div class="example">يعرض أسماء العملاء اللي عندهم طلبات أكبر من 500.</div>
+  </div>
+</div>
+</body>
+</html>
